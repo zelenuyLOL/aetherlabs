@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="uk" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Сторінку не знайдено | AetherLabs</title>
+    <meta
+      name="description"
+      content="Сторінку не знайдено. Поверніться на головну сторінку AetherLabs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-space: #050508;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --accent-indigo: #6366f1;
+        --accent-rim: #818cf8;
+        --accent-cyan: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg-space);
+        color: var(--text-primary);
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 68% 42%, rgba(99, 102, 241, 0.3) 0%, rgba(56, 189, 248, 0.14) 26%, rgba(5, 5, 8, 0) 58%),
+          radial-gradient(circle at 24% 76%, rgba(236, 72, 153, 0.12) 0%, rgba(5, 5, 8, 0) 48%),
+          #050508;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: 16px 24px 0;
+      }
+
+      .navbar {
+        max-width: 1152px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 10px 24px;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, rgba(18, 20, 34, 0.9) 0%, rgba(9, 10, 18, 0.94) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: var(--accent-indigo);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 20px;
+        text-decoration: none;
+        box-shadow: 0 0 24px rgba(99, 102, 241, 0.4);
+        transition: background-color 180ms ease;
+        white-space: nowrap;
+      }
+
+      .nav-cta:hover {
+        background: #818cf8;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px 64px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 672px;
+        padding: 48px 40px;
+        text-align: center;
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(18, 20, 34, 0.9) 0%, rgba(9, 10, 18, 0.94) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+      }
+
+      .icon-box {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 24px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid rgba(129, 140, 248, 0.3);
+        color: #a5b4fc;
+      }
+
+      .kicker {
+        margin: 0 0 12px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 14px;
+        font-weight: 500;
+        color: #a5b4fc;
+      }
+
+      .kicker .sep {
+        margin: 0 8px;
+        color: #64748b;
+      }
+
+      .kicker .path {
+        color: #94a3b8;
+        word-break: break-all;
+      }
+
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(2.15rem, 4.8vw, 3.4rem);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      .gradient-text {
+        background: linear-gradient(120deg, var(--accent-rim) 0%, var(--accent-cyan) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .desc {
+        margin: 0 auto 36px;
+        max-width: 448px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #cbd5e1;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 180ms ease;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--accent-indigo);
+        color: #ffffff;
+        padding: 14px 28px;
+        box-shadow: 0 12px 36px rgba(99, 102, 241, 0.38);
+      }
+
+      .btn-primary:hover {
+        background: #818cf8;
+      }
+
+      .btn-secondary {
+        background: linear-gradient(180deg, rgba(24, 26, 42, 0.72) 0%, rgba(11, 12, 21, 0.78) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f1f5f9;
+        padding: 14px 24px;
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+      }
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 28px 24px;
+        text-align: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 36px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="shell">
+      <header>
+        <div class="navbar">
+          <a href="/aetherlabs/" class="brand">AetherLabs</a>
+          <a href="/aetherlabs/#request-demo" class="nav-cta">Замовити демо</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="not-found-title">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+
+          <p class="kicker">
+            Помилка 404
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="path" id="missing-path">/404</span>
+          </p>
+
+          <h1 id="not-found-title">
+            Сторінку <span class="gradient-text">не знайдено</span>
+          </h1>
+
+          <p class="desc">
+            Схоже, ця адреса перемістилася в іншу точку простору або її більше не існує.
+            Поверніться на головну, щоб продовжити роботу з 3D-сценою AetherLabs.
+          </p>
+
+          <div class="actions">
+            <a href="/aetherlabs/" class="btn-primary">← На головну</a>
+            <a href="/aetherlabs/#request-demo" class="btn-secondary">Замовити демо →</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>© 2026 AetherLabs. Усі права захищено.</footer>
+    </div>
+
+    <script>
+      (function () {
+        var el = document.getElementById("missing-path");
+        if (!el) return;
+        var raw = window.location.pathname || "/404";
+        if (raw.indexOf("/aetherlabs") === 0) {
+          raw = raw.slice("/aetherlabs".length) || "/404";
+        }
+        el.textContent = raw;
+      })();
+    </script>
+  </body>
+</html>

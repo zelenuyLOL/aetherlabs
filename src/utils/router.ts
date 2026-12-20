@@ -15,13 +15,30 @@ export interface RouteState {
 }
 
 /**
- * Pure route resolver compatible with both HTTP servers (pathname) and
- * direct file:// opens (hash routes like #/404 or unknown #/... paths).
+ * Normalizes a configured base path (e.g. "/", "/aetherlabs/", "./") to either
+ * "" (for root) or "/aetherlabs" (no trailing slash).
+ */
+export function normalizeBasePath(base = '/'): string {
+  const trimmed = base.trim();
+  if (!trimmed || trimmed === '/' || trimmed === './' || trimmed === '.') {
+    return '';
+  }
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.replace(/\/+$/, '');
+}
+
+/**
+ * Pure route resolver compatible with:
+ * - GitHub Pages subpath hosting (/aetherlabs/ or /aetherlabs/index.html)
+ * - Root HTTP servers (/ or /index.html)
+ * - Hash routes (#/404, #404, #/missing-page)
+ * - Direct file:// opens
  */
 export function resolveRoute(
   pathname: string,
   hash: string,
   protocol = 'http:',
+  basePath = '/aetherlabs/',
 ): RouteState {
   const normalizedHash = (hash || '').trim();
 
@@ -34,22 +51,46 @@ export function resolveRoute(
     return { isNotFound: true, missingPath: hashPath };
   }
 
-  // Known in-page section anchors keep user on the main landing page
+  if (normalizedHash === '#404') {
+    return { isNotFound: true, missingPath: '/404' };
+  }
+
+  // Known in-page section anchors stay on main page unless pathname itself is unknown
   if (KNOWN_SECTION_HASHES.has(normalizedHash)) {
-    // Only evaluate pathname when served over HTTP/HTTPS (file:// paths hold OS folders)
     if (protocol === 'http:' || protocol === 'https:') {
-      const cleanPath = pathname.replace(/\/+$/, '') || '/';
-      if (cleanPath !== '/' && cleanPath !== '/index.html') {
-        return { isNotFound: true, missingPath: cleanPath };
+      const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
+      const base = normalizeBasePath(basePath);
+
+      const allowedRoots = new Set(['/', '/index.html']);
+      if (base) {
+        allowedRoots.add(base);
+        allowedRoots.add(`${base}/index.html`);
+      }
+
+      if (!allowedRoots.has(cleanPath)) {
+        // Also strip configured base if present so the displayed missing path is readable
+        const displayPath =
+          base && cleanPath.startsWith(`${base}/`)
+            ? cleanPath.slice(base.length)
+            : cleanPath;
+        return { isNotFound: true, missingPath: displayPath };
       }
     }
     return { isNotFound: false, missingPath: '' };
   }
 
-  // Unknown non-anchor hash (e.g. #404)
-  if (normalizedHash === '#404') {
-    return { isNotFound: true, missingPath: '/404' };
-  }
-
   return { isNotFound: false, missingPath: '' };
+}
+
+/**
+ * Returns the safe home URL preserving the deployment subpath (e.g. "/aetherlabs/").
+ */
+export function buildHomeUrl(basePath = '/', sectionHash?: string): string {
+  const base = normalizeBasePath(basePath);
+  const root = base ? `${base}/` : '/';
+  if (!sectionHash || sectionHash === '#') {
+    return root;
+  }
+  const hash = sectionHash.startsWith('#') ? sectionHash : `#${sectionHash}`;
+  return `${root}${hash}`;
 }

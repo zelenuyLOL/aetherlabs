@@ -1,35 +1,66 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveRoute } from './router';
+import { buildHomeUrl, normalizeBasePath, resolveRoute } from './router';
 
-test('resolveRoute returns main page for root and known section anchors', () => {
-  assert.deepEqual(resolveRoute('/', ''), { isNotFound: false, missingPath: '' });
-  assert.deepEqual(resolveRoute('/index.html', ''), { isNotFound: false, missingPath: '' });
-  assert.deepEqual(resolveRoute('/', '#capabilities'), { isNotFound: false, missingPath: '' });
-  assert.deepEqual(resolveRoute('/', '#request-demo'), { isNotFound: false, missingPath: '' });
-  assert.deepEqual(resolveRoute('/', '#/'), { isNotFound: false, missingPath: '' });
+test('normalizeBasePath normalizes root, relative, and subpath bases', () => {
+  assert.equal(normalizeBasePath('/'), '');
+  assert.equal(normalizeBasePath('./'), '');
+  assert.equal(normalizeBasePath('/aetherlabs/'), '/aetherlabs');
+  assert.equal(normalizeBasePath('/aetherlabs'), '/aetherlabs');
+});
+
+test('resolveRoute treats root and /aetherlabs/ GitHub Pages URLs as main page', () => {
+  assert.deepEqual(resolveRoute('/', '', 'https:', '/aetherlabs/'), {
+    isNotFound: false,
+    missingPath: '',
+  });
+  assert.deepEqual(resolveRoute('/aetherlabs', '', 'https:', '/aetherlabs/'), {
+    isNotFound: false,
+    missingPath: '',
+  });
+  assert.deepEqual(resolveRoute('/aetherlabs/', '', 'https:', '/aetherlabs/'), {
+    isNotFound: false,
+    missingPath: '',
+  });
+  assert.deepEqual(resolveRoute('/aetherlabs/index.html', '#capabilities', 'https:', '/aetherlabs/'), {
+    isNotFound: false,
+    missingPath: '',
+  });
 });
 
 test('resolveRoute triggers 404 for #/404, #404, and unknown hash routes', () => {
-  assert.deepEqual(resolveRoute('/', '#/404'), { isNotFound: true, missingPath: '/404' });
-  assert.deepEqual(resolveRoute('/', '#404'), { isNotFound: true, missingPath: '/404' });
-  assert.deepEqual(resolveRoute('/', '#/missing-page'), {
+  assert.deepEqual(resolveRoute('/aetherlabs/', '#/404', 'https:', '/aetherlabs/'), {
+    isNotFound: true,
+    missingPath: '/404',
+  });
+  assert.deepEqual(resolveRoute('/aetherlabs/', '#404', 'https:', '/aetherlabs/'), {
+    isNotFound: true,
+    missingPath: '/404',
+  });
+  assert.deepEqual(resolveRoute('/aetherlabs/', '#/missing-page', 'https:', '/aetherlabs/'), {
     isNotFound: true,
     missingPath: '/missing-page',
   });
 });
 
-test('resolveRoute triggers 404 for unknown HTTP pathnames while ignoring file:// paths', () => {
-  assert.deepEqual(resolveRoute('/nonexistent', '', 'https:'), {
+test('resolveRoute triggers 404 for unknown HTTP pathnames under /aetherlabs/ and root', () => {
+  assert.deepEqual(resolveRoute('/aetherlabs/nonexistent', '', 'https:', '/aetherlabs/'), {
     isNotFound: true,
     missingPath: '/nonexistent',
   });
-  assert.deepEqual(resolveRoute('/Users/demo/Desktop/index.html', '', 'file:'), {
+  assert.deepEqual(resolveRoute('/nonexistent', '', 'https:', '/'), {
+    isNotFound: true,
+    missingPath: '/nonexistent',
+  });
+  assert.deepEqual(resolveRoute('/Users/demo/Desktop/index.html', '', 'file:', '/aetherlabs/'), {
     isNotFound: false,
     missingPath: '',
   });
-  assert.deepEqual(resolveRoute('/Users/demo/Desktop/index.html', '#/404', 'file:'), {
-    isNotFound: true,
-    missingPath: '/404',
-  });
+});
+
+test('buildHomeUrl preserves subpath when resetting URL or navigating to a section', () => {
+  assert.equal(buildHomeUrl('/aetherlabs/'), '/aetherlabs/');
+  assert.equal(buildHomeUrl('/aetherlabs/', '#request-demo'), '/aetherlabs/#request-demo');
+  assert.equal(buildHomeUrl('/'), '/');
+  assert.equal(buildHomeUrl('/', '#capabilities'), '/#capabilities');
 });

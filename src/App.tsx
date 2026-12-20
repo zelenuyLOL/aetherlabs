@@ -13,7 +13,9 @@ import {
   DEFAULT_SCENE_SETTINGS,
   type SceneSettings,
 } from './utils/choreography';
-import { resolveRoute } from './utils/router';
+import { buildHomeUrl, resolveRoute } from './utils/router';
+
+const APP_BASE = import.meta.env.BASE_URL || '/';
 
 function getCurrentRoute() {
   if (typeof window === 'undefined') {
@@ -23,6 +25,7 @@ function getCurrentRoute() {
     window.location.pathname,
     window.location.hash,
     window.location.protocol,
+    APP_BASE,
   );
 }
 
@@ -45,7 +48,7 @@ export default function App() {
   const resetUrlToHome = useCallback((sectionHash?: string) => {
     const protocol = window.location.protocol;
     if (protocol === 'http:' || protocol === 'https:') {
-      const nextUrl = sectionHash ? `/${sectionHash}` : '/';
+      const nextUrl = buildHomeUrl(APP_BASE, sectionHash);
       window.history.pushState(null, '', nextUrl);
     } else {
       window.location.hash = sectionHash || '#top';

@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-space: #050508;
+    --glass-surface: rgba(13, 14, 24, 0.74);
+    --glass-surface-strong: rgba(11, 12, 20, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #6366f1;
+    --accent-secondary: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-space);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Translucent spatial glass panels avoid heavy CSS backdrop-filter over active
+ * WebGL canvases so scrolling and software-WebGL frames remain fluid.
+ */
+.spatial-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 26, 42, 0.72) 0%,
+    rgba(11, 12, 21, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.72);
+}
+
+.spatial-glass-strong {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 20, 34, 0.9) 0%,
+    rgba(9, 10, 18, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Cursor-tracking spotlight card glow */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  --spot-color: rgba(99, 102, 241, 0.18);
+  --spot-border: rgba(129, 140, 248, 0.52);
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 65%
+  );
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    280px circle at var(--spot-x) var(--spot-y),
+    var(--spot-border),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Range input styling */
+input[type="range"].spatial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"].spatial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 2px solid var(--accent-primary);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].spatial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].spatial-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 2px solid var(--accent-primary);
+  cursor: pointer;
+}
+
+/* Subtle hero radial vignette so headline text always keeps crisp WCAG contrast */
+.hero-vignette {
+  background:
+    radial-gradient(circle at 22% 42%, rgba(5, 5, 8, 0.88) 0%, rgba(5, 5, 8, 0.48) 46%, rgba(5, 5, 8, 0) 72%),
+    linear-gradient(180deg, rgba(5, 5, 8, 0.42) 0%, rgba(5, 5, 8, 0) 24%, rgba(5, 5, 8, 0.74) 100%);
+}
+
+@media (max-width: 640px) {
+  .hero-vignette {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.56) 55%, rgba(5, 5, 8, 0.88) 100%),
+      linear-gradient(180deg, rgba(5, 5, 8, 0.52) 0%, rgba(5, 5, 8, 0.3) 45%, rgba(5, 5, 8, 0.88) 100%);
+  }
+}
+
+/* Lightweight fallback atmosphere for reduced motion / WebGL unavailable */
+.fallback-orb {
+  background:
+    radial-gradient(circle at 68% 42%, rgba(99, 102, 241, 0.34) 0%, rgba(56, 189, 248, 0.16) 28%, rgba(5, 5, 8, 0) 60%),
+    radial-gradient(circle at 26% 78%, rgba(236, 72, 153, 0.12) 0%, rgba(5, 5, 8, 0) 52%);
+}

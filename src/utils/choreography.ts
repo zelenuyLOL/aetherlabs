@@ -33,7 +33,7 @@ export interface AccentPalette {
 export const ACCENT_PALETTES: Record<AccentTheme, AccentPalette> = {
   indigo: {
     id: 'indigo',
-    label: 'Electric Indigo',
+    label: 'Електричний індиго',
     primaryHex: '#6366F1',
     secondaryHex: '#EC4899',
     rimHex: '#818CF8',
@@ -45,7 +45,7 @@ export const ACCENT_PALETTES: Record<AccentTheme, AccentPalette> = {
   },
   cyan: {
     id: 'cyan',
-    label: 'Cyber Cyan',
+    label: 'Кібер-ціан',
     primaryHex: '#00F5D4',
     secondaryHex: '#3B82F6',
     rimHex: '#2DD4BF',
@@ -57,7 +57,7 @@ export const ACCENT_PALETTES: Record<AccentTheme, AccentPalette> = {
   },
   silver: {
     id: 'silver',
-    label: 'Liquid Silver',
+    label: 'Рідке срібло',
     primaryHex: '#CBD5E1',
     secondaryHex: '#6366F1',
     rimHex: '#E2E8F0',

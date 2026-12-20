@@ -18,9 +18,9 @@ interface InspectorDockProps {
 }
 
 const MODES: Array<{ id: SceneMode; label: string }> = [
-  { id: 'core', label: 'Core' },
-  { id: 'wave', label: 'Wave' },
-  { id: 'shards', label: 'Shards' },
+  { id: 'core', label: 'Ядро' },
+  { id: 'wave', label: 'Хвилі' },
+  { id: 'shards', label: 'Уламки' },
 ];
 
 export function InspectorDock({
@@ -36,7 +36,7 @@ export function InspectorDock({
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === 'h' || e.key === 'H') {
+      if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
         onToggleCollapse();
       } else if (e.key === 'Escape') {
         onClose();
@@ -50,8 +50,8 @@ export function InspectorDock({
 
   return (
     <aside
-      aria-label="3D scene controls"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(880px,94vw)] transition-transform duration-200"
+      aria-label="Керування 3D-сценою"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(920px,94vw)] transition-transform duration-200"
     >
       {/* Top collapse toggle tab */}
       <div className="flex justify-center mb-1.5">
@@ -64,12 +64,12 @@ export function InspectorDock({
           {collapsed ? (
             <>
               <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Show 3D Controls</span>
+              <span>Показати 3D-панель</span>
             </>
           ) : (
             <>
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Hide 3D Controls</span>
+              <span>Сховати 3D-панель</span>
             </>
           )}
         </button>
@@ -97,7 +97,7 @@ export function InspectorDock({
           </div>
 
           {/* Accent swatches */}
-          <div className="flex items-center gap-1.5" role="group" aria-label="Lighting accent">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Акцент освітлення">
             {(Object.keys(ACCENT_PALETTES) as AccentTheme[]).map((themeId) => {
               const p = ACCENT_PALETTES[themeId];
               const active = settings.accent === themeId;
@@ -106,7 +106,7 @@ export function InspectorDock({
                   key={themeId}
                   type="button"
                   onClick={() => onUpdate({ accent: themeId })}
-                  aria-label={`Set lighting to ${p.label}`}
+                  aria-label={`Увімкнути освітлення: ${p.label}`}
                   aria-pressed={active}
                   className={`h-7 w-7 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
                     active ? 'border-white scale-105' : 'border-white/20 hover:border-white/50'
@@ -119,9 +119,9 @@ export function InspectorDock({
           </div>
 
           {/* Explode slider */}
-          <div className="flex items-center gap-2.5 min-w-[140px] flex-1 max-w-[200px]">
+          <div className="flex items-center gap-2.5 min-w-[155px] flex-1 max-w-[220px]">
             <label htmlFor="dock-explode" className="text-[11px] font-medium text-slate-300 whitespace-nowrap">
-              Explode
+              Шари
             </label>
             <input
               id="dock-explode"
@@ -143,7 +143,7 @@ export function InspectorDock({
             <button
               type="button"
               onClick={() => onUpdate({ paused: !settings.paused })}
-              aria-label={settings.paused ? 'Resume 3D motion' : 'Pause 3D motion'}
+              aria-label={settings.paused ? 'Відновити 3D-анімацію' : 'Призупинити 3D-анімацію'}
               className="h-8 w-8 rounded-full flex items-center justify-center text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
             >
               {settings.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -151,7 +151,7 @@ export function InspectorDock({
             <button
               type="button"
               onClick={onReset}
-              aria-label="Reset 3D scene settings"
+              aria-label="Скинути параметри 3D-сцени"
               className="h-8 w-8 rounded-full flex items-center justify-center text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -159,7 +159,7 @@ export function InspectorDock({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close 3D controls dock"
+              aria-label="Закрити панель 3D-керування"
               className="h-8 w-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />

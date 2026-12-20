@@ -82,27 +82,27 @@ export function DemoSection() {
           {/* Left intro copy */}
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-indigo-300 mb-3">
-              Book a demo
+              Замовити демо
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12] mb-4">
-              Plan your next interactive launch with our engineering team
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.14] mb-4">
+              Сплануйте наступний інтерактивний запуск із нашою командою
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-300 mb-8">
-              Share your target launch window and 3D scope. We will prepare a tailored
-              browser prototype walkthrough within two business days.
+              Поділіться датою релізу та коротким описом 3D-задачі. Ми підготуємо
+              персональну демонстрацію браузерного прототипу протягом двох робочих днів.
             </p>
 
             <dl className="space-y-4 pt-6 border-t border-white/10 text-sm">
               <div>
-                <dt className="font-semibold text-white">Direct engineering review</dt>
+                <dt className="font-semibold text-white">Пряма розмова з інженерами</dt>
                 <dd className="text-slate-400 mt-0.5">
-                  Meet the creative developers and shader engineers building your scene.
+                  Спілкуйтеся безпосередньо з розробниками та шейдер-архітекторами сцени.
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-white">Performance benchmark plan</dt>
+                <dt className="font-semibold text-white">План оптимізації швидкодії</dt>
                 <dd className="text-slate-400 mt-0.5">
-                  Includes frame-budget targets for both desktop GPUs and mobile viewports.
+                  Розрахуємо бюджет кадрів для десктопних GPU і мобільних екранів.
                 </dd>
               </div>
             </dl>
@@ -112,7 +112,7 @@ export function DemoSection() {
               <div className="mt-8 spatial-glass rounded-2xl p-5">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-xs font-semibold text-slate-200">
-                    Saved requests ({submissions.length})
+                    Збережені запити ({submissions.length})
                   </h3>
                 </div>
                 <ul className="space-y-3" data-testid="saved-requests-list">
@@ -132,7 +132,7 @@ export function DemoSection() {
                       <button
                         type="button"
                         onClick={() => handleRemoveSubmission(item.id)}
-                        aria-label={`Remove request for ${item.company}`}
+                        aria-label={`Видалити запит для ${item.company}`}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -155,10 +155,10 @@ export function DemoSection() {
                 <CheckCircle2 className="h-5 w-5 text-indigo-300 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    Demo request received for {lastSubmitted.company}
+                    Запит на демо отримано для {lastSubmitted.company}
                   </p>
                   <p className="text-xs text-slate-300 mt-1">
-                    We sent confirmation details to {lastSubmitted.email} and saved your request locally.
+                    Ми зафіксували контакт {lastSubmitted.email} і зберегли заявку локально у браузері.
                   </p>
                 </div>
               </div>
@@ -168,14 +168,14 @@ export function DemoSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="demo-fullName" className="block text-xs font-medium text-slate-300 mb-2">
-                    Full name
+                    Ім’я та прізвище
                   </label>
                   <input
                     id="demo-fullName"
                     type="text"
                     value={form.fullName}
                     onChange={(e) => handleChange('fullName', e.target.value)}
-                    placeholder="Elena Vance"
+                    placeholder="Олена Коваленко"
                     aria-invalid={Boolean(errors.fullName)}
                     aria-describedby={errors.fullName ? 'demo-fullName-err' : undefined}
                     className={`w-full rounded-xl bg-white/[0.04] border px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 transition-colors ${
@@ -191,7 +191,7 @@ export function DemoSection() {
 
                 <div>
                   <label htmlFor="demo-email" className="block text-xs font-medium text-slate-300 mb-2">
-                    Work email
+                    Робочий email
                   </label>
                   <input
                     id="demo-email"
@@ -216,7 +216,7 @@ export function DemoSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="demo-company" className="block text-xs font-medium text-slate-300 mb-2">
-                    Company or studio
+                    Компанія або студія
                   </label>
                   <input
                     id="demo-company"
@@ -239,7 +239,7 @@ export function DemoSection() {
 
                 <div>
                   <label htmlFor="demo-scope" className="block text-xs font-medium text-slate-300 mb-2">
-                    Project scope
+                    Формат проєкту
                   </label>
                   <select
                     id="demo-scope"
@@ -251,7 +251,7 @@ export function DemoSection() {
                       errors.scope ? 'border-rose-400/80' : 'border-white/12'
                     }`}
                   >
-                    <option value="">Select scope</option>
+                    <option value="">Оберіть формат</option>
                     {PROJECT_SCOPES.map((option) => (
                       <option key={option} value={option}>
                         {option}
@@ -269,7 +269,7 @@ export function DemoSection() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label htmlFor="demo-goals" className="block text-xs font-medium text-slate-300">
-                    Project goals (optional)
+                    Цілі проєкту (необов’язково)
                   </label>
                   <span className="font-mono text-[11px] text-slate-500 tabular-nums">
                     {form.goals.length}/600
@@ -280,7 +280,7 @@ export function DemoSection() {
                   rows={4}
                   value={form.goals}
                   onChange={(e) => handleChange('goals', e.target.value)}
-                  placeholder="Tell us about your launch timeline, product geometry, or conversion goals."
+                  placeholder="Розкажіть про терміни запуску, особливості геометрії або бізнес-цілі."
                   aria-invalid={Boolean(errors.goals)}
                   aria-describedby={errors.goals ? 'demo-goals-err' : undefined}
                   className={`w-full rounded-xl bg-white/[0.04] border px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400/70 transition-colors resize-none ${
@@ -296,13 +296,13 @@ export function DemoSection() {
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
                 <p className="text-xs text-slate-400">
-                  No spam. Response within 2 business days.
+                  Жодного спаму. Відповімо протягом 2 робочих днів.
                 </p>
                 <button
                   type="submit"
                   className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(99,102,241,0.35)] hover:bg-indigo-400 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
-                  Request Demo Session
+                  Надіслати запит на демо
                 </button>
               </div>
             </form>

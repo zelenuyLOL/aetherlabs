@@ -22,30 +22,30 @@ test('validateDemoForm flags missing required fields and malformed emails', () =
   assert.ok(emptyErrors.scope);
 
   const badEmail = validateDemoForm({
-    fullName: 'Elena Vance',
+    fullName: 'Олена Коваленко',
     email: 'not-an-email',
     company: 'Helios Labs',
-    scope: 'Interactive Product Launch',
-    goals: 'Launch site',
+    scope: 'Інтерактивний запуск продукту',
+    goals: 'Запуск сайту',
   });
-  assert.equal(badEmail.email, 'Please enter a valid email address.');
+  assert.equal(badEmail.email, 'Будь ласка, введіть коректну email-адресу.');
 });
 
 test('validateDemoForm accepts valid submissions and enforces max goals length', () => {
   const valid = validateDemoForm({
-    fullName: 'Marcus Chen',
+    fullName: 'Максим Чен',
     email: 'marcus@ververobotics.com',
     company: 'Verve Robotics',
-    scope: '3D Configurator or Showcase',
-    goals: 'We need a real-time browser inspector for our hardware launch.',
+    scope: '3D-конфігуратор або вітрина',
+    goals: 'Потрібен інтерактивний переглядач у браузері для запуску пристрою.',
   });
   assert.equal(hasValidationErrors(valid), false);
 
   const tooLong = validateDemoForm({
-    fullName: 'Marcus Chen',
+    fullName: 'Максим Чен',
     email: 'marcus@ververobotics.com',
     company: 'Verve Robotics',
-    scope: '3D Configurator or Showcase',
+    scope: '3D-конфігуратор або вітрина',
     goals: 'x'.repeat(601),
   });
   assert.ok(tooLong.goals);
@@ -55,19 +55,19 @@ test('createSubmissionRecord trims fields and stamps ISO date', () => {
   const fixedDate = new Date('2026-12-20T12:00:00.000Z');
   const record = createSubmissionRecord(
     {
-      fullName: '  Nadia Lindqvist  ',
+      fullName: '  Надія Ліндквіст  ',
       email: ' nadia@forma.io ',
       company: ' Forma Systems ',
-      scope: 'Interactive Product Launch',
-      goals: ' Spatial showcase ',
+      scope: 'Інтерактивний запуск продукту',
+      goals: ' Просторова вітрина ',
     },
     fixedDate,
   );
 
-  assert.equal(record.fullName, 'Nadia Lindqvist');
+  assert.equal(record.fullName, 'Надія Ліндквіст');
   assert.equal(record.email, 'nadia@forma.io');
   assert.equal(record.company, 'Forma Systems');
-  assert.equal(record.goals, 'Spatial showcase');
+  assert.equal(record.goals, 'Просторова вітрина');
   assert.equal(record.submittedAt, '2026-12-20T12:00:00.000Z');
   assert.ok(record.id.startsWith('req_'));
 });
@@ -77,10 +77,10 @@ test('parseStoredSubmissions rejects corrupt JSON and filters invalid entries', 
   assert.deepEqual(parseStoredSubmissions('{bad json'), []);
   const validEntry = {
     id: 'req_1',
-    fullName: 'Elena Vance',
+    fullName: 'Олена Коваленко',
     email: 'elena@helios.io',
     company: 'Helios',
-    scope: 'Product Launch',
+    scope: 'Інтерактивний запуск продукту',
     goals: '',
     submittedAt: '2026-12-20T12:00:00.000Z',
   };

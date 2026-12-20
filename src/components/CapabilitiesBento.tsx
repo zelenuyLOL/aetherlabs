@@ -90,15 +90,15 @@ export function CapabilitiesBento({ accent }: CapabilitiesBentoProps) {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-indigo-300 mb-3">
-              Core capabilities
+              Ключові можливості
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-[1.12]">
-              Built for tactile depth without sacrificing frame speed
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-white leading-[1.14]">
+              Створено для тактильної глибини без втрати частоти кадрів
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed">
-            As you scroll, the spatial model shifts across the viewport so every architectural
-            layer stays paired with live visual context.
+            Під час прокручування просторова модель зміщується по екрану, тож кожен
+            архітектурний шар залишається поруч із живим візуальним контекстом.
           </p>
         </div>
 

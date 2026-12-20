@@ -15,20 +15,20 @@ interface InteractiveLabProps {
 }
 
 const SCENE_MODES: Array<{ id: SceneMode; label: string; description: string }> = [
-  { id: 'core', label: 'Iridescent Core', description: 'Liquid-chrome torus knot & gimbal rings' },
-  { id: 'wave', label: 'Wave Field', description: 'Cursor-reactive 3D wireframe terrain grid' },
-  { id: 'shards', label: 'Glass Shards', description: 'Floating prisms & concentric neon rings' },
+  { id: 'core', label: 'Іридисцентне ядро', description: 'Рідкохромовий вузол і кільця підвісу' },
+  { id: 'wave', label: 'Хвильове поле', description: 'Реактивна 3D-сітка рельєфу під курсором' },
+  { id: 'shards', label: 'Скляні уламки', description: 'Призми та концентричні неонові кільця' },
 ];
 
-type CaseFilter = 'All' | CaseStudyItem['category'];
+type CaseFilter = 'Усі' | CaseStudyItem['category'];
 
-const CASE_FILTERS: CaseFilter[] = ['All', 'Product Launch', 'WebGL Engine'];
+const CASE_FILTERS: CaseFilter[] = ['Усі', 'Запуск продукту', 'Рушій WebGL'];
 
 export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabProps) {
-  const [filter, setFilter] = useState<CaseFilter>('All');
+  const [filter, setFilter] = useState<CaseFilter>('Усі');
 
   const visibleCases =
-    filter === 'All'
+    filter === 'Усі'
       ? CASE_STUDIES
       : CASE_STUDIES.filter((item) => item.category === filter);
 
@@ -43,21 +43,21 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
             {/* Left translucent control studio */}
             <div className="lg:col-span-6 spatial-glass rounded-3xl p-6 sm:p-8 lg:p-9">
               <p className="text-sm font-medium text-indigo-300 mb-3">
-                Interactive lab
+                3D-лабораторія
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12] mb-4">
-                Direct the live WebGL scene right in the background
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.14] mb-4">
+                Керуйте живою WebGL-сценою прямо на фоні
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
-                Swap procedural geometry rigs, tune layer separation, and shift studio
-                lighting palettes instantaneously with zero canvas reload.
+                Перемикайте процедурну геометрію, налаштовуйте рознесення шарів і змінюйте
+                студійне освітлення миттєво без перезавантаження полотна.
               </p>
 
               <div className="space-y-6">
                 {/* Scene Mode Selector */}
                 <div>
                   <label className="block text-xs font-medium text-slate-400 mb-2.5">
-                    Geometry scene
+                    Сцена геометрії
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {SCENE_MODES.map((mode) => {
@@ -68,13 +68,13 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                           type="button"
                           onClick={() => onUpdate({ mode: mode.id })}
                           aria-pressed={active}
-                          className={`rounded-xl px-3.5 py-2.5 text-left transition-all border cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 ${
+                          className={`rounded-xl px-3 py-2.5 text-left transition-all border cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400 ${
                             active
                               ? 'bg-indigo-500/20 border-indigo-400/70 text-white'
                               : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/[0.07] hover:text-white'
                           }`}
                         >
-                          <div className="text-xs font-semibold whitespace-nowrap">
+                          <div className="text-xs font-semibold leading-snug">
                             {mode.label}
                           </div>
                         </button>
@@ -86,7 +86,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                 {/* Accent Lighting Palette */}
                 <div>
                   <label className="block text-xs font-medium text-slate-400 mb-2.5">
-                    Studio rim lighting
+                    Контурне студійне світло
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {(Object.keys(ACCENT_PALETTES) as AccentTheme[]).map((themeId) => {
@@ -120,7 +120,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                   <div>
                     <div className="flex items-center justify-between text-xs mb-2">
                       <label htmlFor="lab-explode-slider" className="font-medium text-slate-300">
-                        Explode layers
+                        Рознесення шарів
                       </label>
                       <span className="font-mono text-slate-400 tabular-nums">
                         {Math.round(settings.explode * 100)}%
@@ -141,10 +141,10 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                   <div>
                     <div className="flex items-center justify-between text-xs mb-2">
                       <label htmlFor="lab-speed-slider" className="font-medium text-slate-300">
-                        Motion speed
+                        Швидкість руху
                       </label>
                       <span className="font-mono text-slate-400 tabular-nums">
-                        {settings.motionSpeed.toFixed(1)}x
+                        {settings.motionSpeed.toFixed(1)}×
                       </span>
                     </div>
                     <input
@@ -170,12 +170,12 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                     {settings.paused ? (
                       <>
                         <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Resume motion</span>
+                        <span>Відновити рух</span>
                       </>
                     ) : (
                       <>
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Pause motion</span>
+                        <span>Призупинити рух</span>
                       </>
                     )}
                   </button>
@@ -186,7 +186,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                     className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/8 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-400"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Reset defaults</span>
+                    <span>Скинути налаштування</span>
                   </button>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
             {/* Right column intentionally open so the 3D scene breathes right beside the controls */}
             <div className="lg:col-span-6 hidden lg:flex flex-col justify-end min-h-[380px] pl-6">
               <div className="max-w-xs spatial-glass rounded-2xl p-5 ml-auto">
-                <p className="text-xs font-medium text-slate-400 mb-1">Active rig</p>
+                <p className="text-xs font-medium text-slate-400 mb-1">Активна сцена</p>
                 <p className="font-display text-base font-semibold text-white mb-1">
                   {SCENE_MODES.find((m) => m.id === settings.mode)?.label}
                 </p>
@@ -217,17 +217,17 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
             <div className="max-w-xl">
               <p className="text-sm font-medium text-indigo-300 mb-3">
-                Case studies
+                Кейси
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12]">
-                Measured outcomes from live launches
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.14]">
+                Виміряні результати реальних запусків
               </h2>
             </div>
 
             {/* Interactive filter segmented buttons */}
             <div
               role="group"
-              aria-label="Filter case studies"
+              aria-label="Фільтр кейсів"
               className="inline-flex items-center gap-1 rounded-full bg-white/[0.05] border border-white/10 p-1 self-start sm:self-auto"
             >
               {CASE_FILTERS.map((cat) => {
@@ -261,7 +261,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                 className="spatial-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-5">
                     <span className="font-mono tabular-nums">{study.index}</span>
                     <span aria-hidden="true">·</span>
                     <span>{study.client}</span>
@@ -276,7 +276,7 @@ export function InteractiveLab({ settings, onUpdate, onReset }: InteractiveLabPr
                     {study.outcome}
                   </p>
                   <p className="text-sm leading-relaxed text-slate-300">
-                    &ldquo;{study.quote}&rdquo;
+                    «{study.quote}»
                   </p>
                 </div>
 

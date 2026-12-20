@@ -16,10 +16,10 @@ export type DemoFormErrors = Partial<Record<keyof DemoFormData, string>>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const PROJECT_SCOPES = [
-  'Interactive Product Launch',
-  '3D Configurator or Showcase',
-  'Design System & WebGL Engine',
-  'Enterprise Spatial Advisory',
+  'Інтерактивний запуск продукту',
+  '3D-конфігуратор або вітрина',
+  'Дизайн-система та рушій WebGL',
+  'Консультація зі spatial-архітектури',
 ] as const;
 
 export const STORAGE_KEY_SUBMISSIONS = 'aetherlabs_demo_requests_v1';
@@ -28,26 +28,26 @@ export function validateDemoForm(data: DemoFormData): DemoFormErrors {
   const errors: DemoFormErrors = {};
 
   if (!data.fullName.trim() || data.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter your full name.';
+    errors.fullName = 'Будь ласка, вкажіть ваше ім’я та прізвище.';
   }
 
   const email = data.email.trim();
   if (!email) {
-    errors.email = 'Please enter your work email.';
+    errors.email = 'Будь ласка, вкажіть робочий email.';
   } else if (!EMAIL_PATTERN.test(email)) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = 'Будь ласка, введіть коректну email-адресу.';
   }
 
   if (!data.company.trim()) {
-    errors.company = 'Please enter your company or studio name.';
+    errors.company = 'Будь ласка, вкажіть назву компанії або студії.';
   }
 
   if (!data.scope.trim()) {
-    errors.scope = 'Please select a project scope.';
+    errors.scope = 'Будь ласка, оберіть формат проєкту.';
   }
 
   if (data.goals.trim().length > 600) {
-    errors.goals = 'Please keep your project summary under 600 characters.';
+    errors.goals = 'Будь ласка, скоротіть опис проєкту до 600 символів.';
   }
 
   return errors;

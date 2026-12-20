@@ -18,7 +18,7 @@ export interface CaseStudyItem {
   index: string;
   client: string;
   title: string;
-  category: 'Product Launch' | 'WebGL Engine';
+  category: 'Запуск продукту' | 'Рушій WebGL';
   outcome: string;
   timeframe: string;
   quote: string;
@@ -28,24 +28,24 @@ export interface CaseStudyItem {
 
 export const KEY_METRICS: MetricItem[] = [
   {
-    value: '99.98%',
-    label: 'Runtime uptime',
-    context: 'Measured across global edge launches over 12 months',
+    value: '99,98%',
+    label: 'Безвідмовна робота',
+    context: 'Виміряно на глобальних запусках за останні 12 місяців',
   },
   {
     value: '120 fps',
-    label: 'Frame pacing ceiling',
-    context: 'Adaptive pixel scaling across desktop and mobile GPUs',
+    label: 'Межа плавності кадрів',
+    context: 'Адаптивне масштабування пікселів для десктопів і смартфонів',
   },
   {
-    value: '38 ms',
-    label: 'First scene boot',
-    context: 'Zero external asset stalls with procedural shaders',
+    value: '38 мс',
+    label: 'Старт першої сцени',
+    context: 'Жодних затримок завантаження завдяки процедурним шейдерам',
   },
   {
-    value: '4.2x',
-    label: 'Demo conversion lift',
-    context: 'Median increase vs static product marketing pages',
+    value: '4,2×',
+    label: 'Зростання конверсії демо',
+    context: 'Медіанний приріст порівняно зі статичними лендингами',
   },
 ];
 
@@ -60,51 +60,51 @@ export const PARTNER_BRANDS = [
 export const CAPABILITIES: CapabilityItem[] = [
   {
     index: '01.',
-    title: 'Procedural Shader Pipeline',
+    title: 'Процедурний шейдерний конвеєр',
     summary:
-      'Physically based iridescence, liquid-chrome reflections, and custom vertex displacement compiled directly for the browser.',
-    detail: 'Zero external HDR stalls · Studio RoomEnvironment IBL · ACES Filmic tone mapping',
+      'Фізично коректна іридисценція, віддзеркалення рідкого хрому та кастомна деформація вершин, скомпільовані безпосередньо для браузера.',
+    detail: 'Без затримок HDR · Студійне середовище RoomEnvironment IBL · ACES Filmic',
     wide: true,
     glyph: 'shader',
   },
   {
     index: '02.',
-    title: 'Scroll Choreography',
+    title: 'Хореографія прокручування',
     summary:
-      'Keyframed spatial staging interpolates camera depth, rotation, and ring spread as visitors scroll.',
-    detail: 'Exponential damping · Mouse parallax',
+      'Ключові позиції сцени плавно змінюють глибину камери, обертання та розведення кілець під час скролу.',
+    detail: 'Експоненційне згладжування · Паралакс від курсора',
     glyph: 'scroll',
   },
   {
     index: '03.',
-    title: 'Adaptive GPU Pacing',
+    title: 'Адаптивний контроль GPU',
     summary:
-      'Automatic device pixel clamping, tab-visibility pausing, and software-WebGL pacing keep pages fluid across hardware tiers.',
-    detail: 'DPR capped at 2x · Graceful reduced-motion fallback',
+      'Автоматичне обмеження DPR, пауза у неактивній вкладці та м’яке керування кадрами забезпечують стабільність на будь-якому пристрої.',
+    detail: 'DPR до 2× · Підтримка reduced-motion',
     glyph: 'pacing',
   },
   {
     index: '04.',
-    title: 'Interactive Material Studio',
+    title: 'Інтерактивна студія матеріалів',
     summary:
-      'Switch scene geometry, accent lighting, and exploded assembly layers in real time without tearing down the WebGL context.',
-    detail: 'Live uniform updates · Stable canvas lifecycle',
+      'Перемикайте геометрію сцени, студійне освітлення та розкладання шарів у реальному часі без перезавантаження контексту WebGL.',
+    detail: 'Миттєві uniform-оновлення · Стабільний життєвий цикл canvas',
     glyph: 'material',
   },
   {
     index: '05.',
-    title: 'Instanced Geometry Engine',
+    title: 'Інстансована геометрія',
     summary:
-      'Hundreds of orbiting glass prisms and machined anchor nodes share a single draw call with per-instance color and scale variance.',
-    detail: 'Zero per-frame allocations · Single-buffer instancing',
+      'Сотні скляних призм і металевих вузлів на орбіті відтворюються за один виклик рендерингу з індивідуальним масштабом і відтінком.',
+    detail: 'Нуль алокацій на кадр · Спільний буфер інстансів',
     glyph: 'instancing',
   },
   {
     index: '06.',
-    title: 'Conversion-Ready Spatial Overlays',
+    title: 'Інтерфейс, заточений під конверсію',
     summary:
-      'High-contrast semantic typography, cursor-lit bento borders, and accessible lead-capture flows layered cleanly above the canvas.',
-    detail: 'WCAG AA contrast · Validated demo booking · Keyboard navigation',
+      'Контрастна типографіка, скляні картки зі світловим акцентом під курсором і доступні форми заявок поверх живої 3D-сцени.',
+    detail: 'Контраст WCAG AA · Валідація заявок · Навігація з клавіатури',
     wide: true,
     glyph: 'funnel',
   },
@@ -115,39 +115,39 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     id: 'helios-launch',
     index: '01.',
     client: 'Helios Labs',
-    title: 'Autonomous lidar launch experience',
-    category: 'Product Launch',
-    outcome: '+148% qualified demo bookings in 90 days',
-    timeframe: 'Q3 Launch · 6-week build',
+    title: 'Презентація автономного лідара',
+    category: 'Запуск продукту',
+    outcome: '+148% цільових демо-запитів за 90 днів',
+    timeframe: 'Запуск Q3 · розробка 6 тижнів',
     quote:
-      'Our previous launch page relied on heavy video loops that stalled on mobile. Replacing them with a live scroll-driven 3D model cut bounce rate by 41% and kept engineering leads on the page twice as long.',
-    author: 'Elena Vance',
-    role: 'VP of Product Marketing, Helios Labs',
+      'Попередня сторінка запуску трималася на важких відео, які гальмували на телефонах. Перехід на живу 3D-сцену зі скрол-анімацією знизив показник відмов на 41% і подвоїв час перегляду інженерами.',
+    author: 'Олена Коваленко',
+    role: 'VP із продуктового маркетингу, Helios Labs',
   },
   {
     id: 'verve-optics',
     index: '02.',
     client: 'Verve Robotics',
-    title: 'Interactive actuator inspector',
-    category: 'WebGL Engine',
-    outcome: '62% faster pre-sales technical reviews',
-    timeframe: 'Production deployment · 2026',
+    title: 'Інтерактивний інспектор актуатора',
+    category: 'Рушій WebGL',
+    outcome: 'На 62% швидші технічні рев’ю перед продажем',
+    timeframe: 'Продакшн-реліз · 2026',
     quote:
-      'Sales engineers used to share static CAD decks before every call. Now prospects explode the assembly and switch finishes right inside the browser before booking.',
-    author: 'Marcus Chen',
-    role: 'Head of Creative Engineering, Verve Robotics',
+      'Раніше інженери надсилали статичні CAD-презентації перед кожним дзвінком. Тепер клієнти самостійно розбирають вузол і перемикають покриття прямо у браузері ще до зустрічі.',
+    author: 'Маркус Чен',
+    role: 'Керівник креативної інженерії, Verve Robotics',
   },
   {
     id: 'forma-showcase',
     index: '03.',
     client: 'Forma Systems',
-    title: 'Modular architectural configurator',
-    category: 'Product Launch',
-    outcome: '3.8x longer average session duration',
-    timeframe: 'Global campaign · 4 markets',
+    title: 'Модульний архітектурний конфігуратор',
+    category: 'Запуск продукту',
+    outcome: 'У 3,8× довша середня тривалість сесії',
+    timeframe: 'Глобальна кампанія · 4 ринки',
     quote:
-      'The spatial lighting and glass typography let the product carry the story without feeling cluttered. Every metric held steady across both laptops and mobile browsers.',
-    author: 'Nadia Lindqvist',
-    role: 'Creative Director, Forma Systems',
+      'Просторова світлотінь і скляна типографіка дозволили продукту самому розповісти свою історію без візуального шуму. Усі показники залишилися стабільними як на ноутбуках, так і на смартфонах.',
+    author: 'Надія Ліндквіст',
+    role: 'Креативна директорка, Forma Systems',
   },
 ];
